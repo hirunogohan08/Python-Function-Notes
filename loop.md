@@ -10,7 +10,9 @@ while O < 5:
     O += 1
 ```
 
-→ 条件が `True` の間、処理を繰り返す
+→ 条件が `True` の間、処理を繰り返す。
+
+→ 最初から条件が `False` の場合、処理は一度も実行されない。
 
 ## ✅️ for ループ（range）
 
@@ -19,20 +21,19 @@ for i in range(5):
     print(i) # 0 1 2 3 4
 ```
 
-→ 指定した回数だけ繰り返す
+→ `range()` で指定した整数を順に取り出して処理する。
 
-## ✅️ for ループ（range のステップ指定）
+基本形：
 
 ```python
-for i in range(1, 6, 2):
-    print(i) # 1, 3, 5
+range(Stop)
+range(Start, Stop)
+range(Start, Stop, Step)
 ```
 
-→ 開始・終了・増分を指定して繰り返す
-
-→ `range(Start, Stop, Step)` の形式で指定
-
-→ 終了の値は含まれない
+- `Start`：開始値（省略時は 0）
+- `Stop`：終了値（この値は含まれない）
+- `Step`：増分（省略時は 1）
 
 ## ✅️ for ループ（リスト）
 
@@ -43,7 +44,7 @@ for i in A:
     print(i) # a, b, c
 ```
 
-→ リストの要素を順に取り出して処理
+→ リストの要素を順に取り出して処理する。
 
 ## ✅️ for ループ（辞書）
 
@@ -54,16 +55,25 @@ for i in D:
     print(i) # a, b
 ```
 
-→ 辞書をそのままループすると、キーを取得
+→ 辞書をそのままループすると、キーを取得する。
+
+```python
+D = {"a": 1, "b": 2}
+
+for i in D.keys():
+    print(i) # a, b
+```
+
+→ `.keys()` でキーを取得する。
 
 ```python
 D = {"a": 1, "b": 2}
 
 for i in D.values():
-    print(i) # 1 2
+    print(i) # 1, 2
 ```
 
-→ `.values()` で値を取得
+→ `.values()` で値を取得する。
 
 ```python
 D = {"a": 1, "b": 2}
@@ -72,7 +82,7 @@ for i, j in D.items():
     print(i, j) # a 1, b 2
 ```
 
-→ `.items()` でキーと値を同時に取得
+→ `.items()` でキーと値を同時に取得する。
 
 ## ✅️ for ループ（enumerate）
 
@@ -83,9 +93,18 @@ for i, j in enumerate(A):
     print(i, j) # 0 x, 1 y, 2 z
 ```
 
-→ インデックスと要素を同時に取得
+→ インデックスと要素を同時に取得する。
 
-→ `enumerate()` はインデックスを `0` から数える
+→ `enumerate()` は、初期値を指定しない場合インデックスを `0` から数える。
+
+```python
+A = ["x", "y", "z"]
+
+for i, j in enumerate(A, start=1):
+    print(i, j) # 1 x, 2 y, 3 z
+```
+
+→ `start` で開始番号を指定できる。
 
 ## ✅️ for ループ（zip）
 
@@ -97,9 +116,21 @@ for i, j in zip(A, B):
     print(i, j) # 1 a, 2 b, 3 c
 ```
 
-→ 複数のリストから要素を1つずつ取り出して同時に処理
+→ 複数のイテラブルから要素を1つずつ取り出して同時に処理する。
 
-→ リストの長さが異なる場合、短い方に合わせて終了
+→ 長さが異なる場合、通常は短い方に合わせて終了する。
+
+```python
+A = [1, 2]
+B = ["a", "b", "c"]
+
+for i, j in zip(A, B, strict=True):
+    print(i, j)
+```
+
+→ `strict=True` を指定すると、長さが異なる場合に `ValueError` が発生する。
+
+※ `strict` は Python 3.10 以降で使用可能。
 
 ## ✅️ continue と break
 
@@ -109,20 +140,48 @@ N = 10
 for i in range(N):
     if i % 2 == 0:
         print("continue")
-        continue # スキップ
+        continue # 次の繰り返しへ
+
     elif i % 5 == 0:
         print("break")
         break # ループ終了
+
     print(i)
-'''
-1
-Continue
-3
-Continue
-break
-'''
 ```
 
-→ `continue` は現在の繰り返しをスキップして次へ進む
+実行結果：
 
-→ `break` はループそのものを終了する
+```text
+continue
+1
+continue
+3
+continue
+break
+```
+
+→ `continue` は現在の繰り返しをスキップして、次の繰り返しへ進む。
+
+→ `break` はループそのものを終了する。
+
+## ✅️ for / while の else
+
+```python
+for i in range(3):
+    print(i)
+else:
+    print("終了")
+```
+
+実行結果：
+
+```text
+0
+1
+2
+終了
+```
+
+→ ループが `break` で中断されずに終了した場合、`else` の処理を実行する。
+
+→ `for` ではすべての要素を処理し終えた場合、`while` では条件が `False` になった場合に実行される。
