@@ -1,6 +1,10 @@
 # 📌【itertoolsモジュール】
 
-`itertools` は、組み合わせやイテレータの操作などに使える標準ライブラリ。
+```python
+import itertools
+```
+
+→ `itertools` は、組み合わせやイテレータの操作などに使える標準ライブラリ。
 
 ## ✅️ product：複数のイテラブルの全組み合わせ（直積）
 
