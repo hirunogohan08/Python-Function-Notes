@@ -35,7 +35,13 @@ A = -5
 
 ```python
 A = [30, 10, 20]
-C = sorted(range(len(A)), key=lambda i: A[i]) # [1, 2, 0]
+C = [
+    i
+    for i, _ in sorted(
+        enumerate(sorted(range(N), key=lambda i: A[i])), key=lambda x: x[1]
+    )
+]
+# [1, 2, 0]
 ```
 
 → 値そのものではなく、元のインデックスを値の昇順に並べる。
@@ -91,19 +97,3 @@ F(3)   # 3
 ```
 
 → 小数部分がない `float` だけを `int` に変換する。もともと `int` の値や、小数部分がある `float` はそのまま返す。
-
-## ✅️ 頻度が最も高い値を取得
-
-```python
-from collections import Counter
-
-A = [1, 2, 2, 3, 2]
-
-Counter(A).most_common(1) # [(2, 3)]
-```
-
-→ `Counter()` で各値の出現回数を数え、`most_common(1)` で最も出現回数が多い値と回数を取得する。
-
-→ 結果は `(値, 回数)` のタプルを含むリストになる。空のリストを渡すと結果も空になる。同率の場合は、最初に登場した値が先になる。
-
-→ 出現回数の集計は、一般に要素数に比例する時間で処理できる。
