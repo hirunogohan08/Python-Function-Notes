@@ -20,7 +20,7 @@ print(f"{A:e}") # 1.000000e+01
 ## ✅️ 符号の取得
 
 ```python
-(i > 0) - (i < 0) # 正：1、0：0、負：-1
+A = -5\n(A > 0) - (A < 0) # 正：1、0：0、負：-1
 ```
 
 → 正負を数値（1、0、-1）で取得する。
@@ -40,7 +40,7 @@ C = sorted(range(len(A)), key=lambda i: A[i]) # [1, 2, 0]
 A = [3, 1]
 B = [2, 1]
 
-for i, j in sorted([(X, 0) for X in A] + [(X, 1) for X in B]):
+for i, j in sorted([(i, 0) for i in A] + [(i, 1) for i in B]):
     print(i, j)
 ```
 
