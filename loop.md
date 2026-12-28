@@ -25,7 +25,7 @@ for i in range(5):
 
 ```python
 for i in range(1, 6, 2):
-    print(i) # 1\n3\n5
+    print(i) # 1, 3, 5
 ```
 
 → 開始・終了・増分を指定して繰り返す
@@ -69,7 +69,7 @@ for i in D.values():
 D = {"a": 1, "b": 2}
 
 for i, j in D.items():
-    print(i, j) # a 1\nb 2
+    print(i, j) # a 1, b 2
 ```
 
 → `.items()` でキーと値を同時に取得
@@ -94,7 +94,7 @@ A = [1, 2, 3]
 B = ["a", "b", "c"]
 
 for i, j in zip(A, B):
-    print(i, j) # 1 a\n2 b\n3 c
+    print(i, j) # 1 a, 2 b, 3 c
 ```
 
 → 複数のリストから要素を1つずつ取り出して同時に処理
