@@ -23,7 +23,7 @@ list(Counter(A).elements()) # [1, 1, 2, 3]
 → `elements()` で要素を出現回数分取り出し、リスト化できる。
 
 ```python
-list((Counter(A) - Counter(B)).elements())
+A = [1, 1, 2, 3]\nB = [1, 2, 2]\n\nlist((Counter(A) - Counter(B)).elements())
 ```
 
 → AからBの出現回数を差し引いてリスト化する。負の個数は無視される。
