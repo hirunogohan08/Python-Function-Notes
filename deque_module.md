@@ -1,10 +1,10 @@
 # 📌【dequeモジュール】
 
-`deque` は `collections` に含まれる両端キュー。先頭と末尾の追加・削除を高速に行える。
-
 ```python
 from collections import deque
 ```
+
+→ `deque` は `collections` に含まれる両端キュー。先頭と末尾の追加・削除を高速に行える。
 
 ## ✅️ 作成
 
