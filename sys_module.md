@@ -11,7 +11,7 @@ import sys
 ```python
 import sys
 
-input = lambda: sys.stdin.readline().rstrip()
+input = lambda: sys.stdin.readline().rstrip("\\n")
 ```
 
 → 先頭で定義すれば、以降は `input()` を使って入力できる。
