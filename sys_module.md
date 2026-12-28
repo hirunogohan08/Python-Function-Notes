@@ -16,8 +16,6 @@ input = lambda: sys.stdin.readline().rstrip()
 
 → 先頭で定義すれば、以降は `input()` を使って入力できる。
 
-→ ただし、`input()` と違って末尾の改行文字は削除されない。文字列として使う場合は `.strip()` を付けるとよい。
-
 ## ✅️ 入力
 
 ```python
