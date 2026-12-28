@@ -50,8 +50,6 @@ random.shuffle(A) # A自体をランダムに並び替える
 
 → `shuffle()` は元のリストを直接変更する。
 
-→ 戻り値は `None` のため、`A = random.shuffle(A)` としない。
-
 ## ✅️ シード（乱数の固定）
 
 ```python
