@@ -83,7 +83,7 @@ A = [input() for _ in range(N)]
 Hello
 World
 ↓
-["Hello", "Would"]
+["Hello", "World"]
 '''
 ```
 
