@@ -128,22 +128,6 @@ D.clear() # deque([])
 
 → すべての要素を削除する。
 
-## ✅️ BFSでの使用例
-
-```python
-from collections import deque
-
-Q = deque([0])
-V = {0}
-
-while Q:
-    i = Q.popleft()
-
-    for j in G[i]:
-        if j not in V:
-            V.add(j)
-            Q.append(j)
-```
 
 → `popleft()` で先頭から取り出し、`append()` で末尾に追加することで、キューとして使える。
 
