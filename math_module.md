@@ -22,10 +22,6 @@ math.comb(5, 2) # 10 → 組み合わせ（5C2）
 math.prod([1, 2, 3, 4]) # 24 → 要素の積
 ```
 
-→ `math.sqrt()` は平方根を浮動小数点数で返す。`math.isqrt()` は整数の平方根を返す。
-
-→ `math.log(A, B)` とすると、底を B とする対数を計算できる。
-
 ## ✅️ 三角関数
 
 ```python
@@ -35,8 +31,6 @@ math.sin(math.pi / 2) # 1.0 → 正弦
 math.cos(0) # 1.0 → 余弦
 math.tan(math.pi / 4) # 1.0 → 正接
 ```
-
-→ 角度はラジアンで指定する。
 
 ## ✅️ 角度変換
 
@@ -65,8 +59,6 @@ math.ceil(3.2) # 4 → 切り上げ
 math.floor(3.8) # 3 → 負の無限大方向へ丸める
 math.trunc(3.9) # 3 → 0方向へ小数部分を切り捨て
 ```
-
-→ 負の数では `floor()` と `trunc()` の結果が異なる。
 
 ```python
 import math
@@ -107,11 +99,3 @@ import math
 
 math.isclose(0.1 + 0.2, 0.3, abs_tol=1e-9) # True
 ```
-
-## ✅️ バージョン
-
-| 関数 | 使用可能なPython |
-|---|---|
-| `math.comb()` | 3.8以降 |
-| `math.prod()` | 3.8以降 |
-| `math.lcm()` | 3.9以降 |
