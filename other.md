@@ -40,7 +40,7 @@ C = sorted(range(len(A)), key=lambda i: A[i]) # [1, 2, 0]
 A = [3, 1]
 B = [2, 1]
 
-for i, j in sorted([(x, 0) for x in A] + [(x, 1) for x in B]):
+for i, j in sorted([(X, 0) for X in A] + [(X, 1) for X in B]):
     print(i, j)
 ```
 
@@ -75,7 +75,7 @@ def F(N):
 ## ✅️ 頻度が最も高い値を取得
 
 ```python
-max(set(A), key=A.count)
+A = [1, 2, 2, 3, 2]\n\nmax(set(A), key=A.count)
 ```
 
 → 最も多く出現する値を取得する。同率の場合は結果が一意に決まらない。
