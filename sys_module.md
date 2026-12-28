@@ -11,7 +11,7 @@ import sys
 ```python
 import sys
 
-input = lambda: sys.stdin.readline().rstrip("\\n")
+input = lambda: sys.stdin.readline().rstrip("\n")
 ```
 
 → 先頭で定義すれば、以降は `input()` を使って入力できる。
@@ -80,7 +80,7 @@ A = [list(map(int, sys.stdin.readline().split())) for _ in range(N)]
 ```python
 import sys
 
-sys.stdout.write("hello\\n") # hello
+sys.stdout.write("hello\n") # hello
 ```
 
 → 文字列を出力する。`print()` と違い、自動で改行は追加されない。
@@ -90,7 +90,7 @@ import sys
 
 A = [0, 1, 2, 3, 4, 5]
 
-sys.stdout.write("\\n".join(map(str, A)))
+sys.stdout.write("\n".join(map(str, A)))
 ```
 
 → リストの各要素を文字列に変換し、改行区切りで出力する。
